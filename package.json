@@ -1,0 +1,10 @@
+{
+  "name": "bloomdecks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Calm, low-stimulation daily task deck & Forest Guardian Tree web app for university students.",
+  "scripts": {
+    "test": "node test-engine.js && node test-importer.js",
+    "build": "node scripts/build-static.mjs"
+  }
+}

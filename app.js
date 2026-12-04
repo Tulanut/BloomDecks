@@ -1,4 +1,7 @@
 /* BloomDecks UI */
+import { BloomArt } from './tree-art.js';
+import { BloomAudio } from './kalimba.js';
+
 (function () {
   'use strict';
 
@@ -65,7 +68,7 @@
         cb.addEventListener('change', () => {
           const checkedNow = cb.checked;
           E.toggle(state, h.uid);
-          if (checkedNow) window.BloomArt.pulseTree();
+          if (checkedNow) BloomArt.pulseTree();
           save();
           render();
         });
@@ -111,11 +114,12 @@
     postBox.hidden = true;
     drawBtn.hidden = false;
     drawBtn.disabled = false;
-    if (E.isCycleComplete(state)) drawBtn.textContent = 'Start New Cycle';
-    else if (E.canDraw(state)) drawBtn.textContent = 'Draw Card';
-    else if (deck.types.length === 0) drawBtn.textContent = 'Add Cards in Deck Studio';
-    else if (E.needsRestock(state)) drawBtn.textContent = 'Restock Deck';
-    else { drawBtn.textContent = 'Draw Card'; drawBtn.disabled = true; }
+    const drawLabel = $('#drawBtnLabel');
+    if (E.isCycleComplete(state)) drawLabel.textContent = 'Start New Cycle';
+    else if (E.canDraw(state)) drawLabel.textContent = 'Draw Card';
+    else if (deck.types.length === 0) drawLabel.textContent = 'Add Cards in Deck Studio';
+    else if (E.needsRestock(state)) drawLabel.textContent = 'Restock Deck';
+    else { drawLabel.textContent = 'Draw Card'; drawBtn.disabled = true; }
   }
 
   function render() {
@@ -138,7 +142,7 @@
 
     renderHand(deck, ds);
     renderActions(deck);
-    window.BloomArt.updateScene(cp, total, E.isCycleComplete(state) || cp >= total);
+    BloomArt.updateScene(cp, total, E.isCycleComplete(state) || cp >= total);
     $('#dictDot').hidden = !state.unseen;
   }
 
@@ -461,6 +465,14 @@
     document.body.classList.remove('studio-open');
   });
 
+  const musicBtn = $('#musicBtn');
+  if (musicBtn) {
+    musicBtn.addEventListener('click', () => {
+      const on = BloomAudio.toggle();
+      musicBtn.setAttribute('aria-pressed', String(on));
+      announce(on ? 'Kalimba music on' : 'Kalimba music off');
+    });
+  }
   $('#deckBtn').addEventListener('click', () => openStudio('decks'));
   $('#howBtn').addEventListener('click', () => openDialog($('#howDialog')));
   $('#dictBtn').addEventListener('click', () => {
@@ -630,6 +642,6 @@
     announce('Cycle reset to Day 1');
   });
 
-  window.BloomArt.initScene();
+  BloomArt.initScene();
   render();
 })();
