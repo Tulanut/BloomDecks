@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F6F1">
+  <title>BloomDecks</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='13' r='10' fill='%234A6B56'/%3E%3Crect x='14.5' y='18' width='3' height='11' rx='1.5' fill='%236E5D4B'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="forestBg" class="forest-bg" data-bg-stage="1" aria-hidden="true"></div>
+  <div class="app">
+    <header class="topbar">
+      <h1 class="brand">BloomDecks</h1>
+      <div class="actions">
+        <button id="dictBtn" class="ghost" type="button" aria-label="Card Dictionary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>
+          <span class="btn-text">Dictionary</span>
+          <span id="dictDot" class="dot" hidden></span>
+        </button>
+
+        <button id="deckBtn" class="pill" type="button" aria-haspopup="dialog" aria-controls="studioDialog">
+          <span class="pill-prefix">Deck:</span>
+          <span id="deckBtnName">Daily Life</span>
+          <span class="caret" aria-hidden="true">&#9662;</span>
+        </button>
+
+        <button id="howBtn" class="ghost" type="button" aria-label="How it Works">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.85.85c0 1.65-2.45 2.2-2.45 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+          <span class="btn-text">How it Works</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel hero" aria-label="Forest Guardian Tree">
+        <div class="tree-wrap">
+          <svg id="tree" viewBox="0 0 520 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Forest Guardian Tree"></svg>
+        </div>
+        <div class="indicators">
+          <div class="meter-row">
+            <span id="dayLabel" class="day">Day 1 of 15</span>
+            <span id="cycleLabel">0 / 75 pts</span>
+          </div>
+          <div id="cycleBar" class="bar" role="progressbar" aria-label="Cycle progress" aria-valuemin="0" aria-valuemax="75" aria-valuenow="0">
+            <span class="fill gold"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel deck" aria-labelledby="deckName">
+        <div class="deck-head">
+          <h2 id="deckName">Daily Life</h2>
+          <span id="remaining" class="muted">32 cards left</span>
+        </div>
+
+        <div class="daily">
+          <div class="meter-row">
+            <span>Today</span>
+            <span id="dailyLabel">0 / 5 pts</span>
+          </div>
+          <div id="dailyBar" class="bar" role="progressbar" aria-label="Daily progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+            <span class="fill"></span>
+          </div>
+        </div>
+
+        <h3 class="section-label">Today's Hand</h3>
+        <div class="hand-area">
+          <ul id="hand" class="hand" aria-label="Today's Hand"></ul>
+          <p id="emptyHand" class="empty">No cards drawn</p>
+        </div>
+
+        <button id="drawBtn" class="primary" type="button">Draw Card</button>
+        <div id="postCapActions" class="post-actions" hidden>
+          <button id="extraDrawBtn" class="secondary" type="button">+ Draw 1 Extra Card</button>
+          <button id="nextDayBtn" class="primary" type="button">Next Day &rarr;</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <p id="live" class="sr-only" aria-live="polite"></p>
+
+  <!-- How it Works -->
+  <dialog id="howDialog" aria-labelledby="howTitle">
+    <div class="dlg">
+      <div class="dlg-head">
+        <h2 id="howTitle">How it Works</h2>
+        <button class="close" type="button" data-close aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="dlg-body">
+        <ol class="steps">
+          <li><strong>Draw &amp; Swap.</strong> Tap Draw Card to pull a task that fits today's 5-point budget. You can swap one unchecked card each day.</li>
+          <li><strong>Check off.</strong> Tick a card when done to fill Today's bar and send energy into the 75-point Guardian Tree.</li>
+          <li><strong>After 5 / 5 points.</strong> Optionally tap <em>+ Draw 1 Extra Card</em> or advance with <em>Next Day &rarr;</em> toward Day 15.</li>
+          <li><strong>Deck Studio.</strong> Tap the Deck pill to switch between Daily Life, University Study, or custom decks, or bulk-import study tasks from text or PDF.</li>
+          <li><strong>Dictionary.</strong> Point values stay tucked inside the Dictionary, unlocking each card the first time you draw it.</li>
+        </ol>
+        <p class="fine">Progress is saved on this device only.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Card Dictionary -->
+  <dialog id="dictDialog" class="wide" aria-labelledby="dictTitle">
+    <div class="dlg">
+      <div class="dlg-head">
+        <div>
+          <h2 id="dictTitle">Card Dictionary</h2>
+          <p id="dexCount" class="muted">0 / 8 discovered</p>
+        </div>
+        <button class="close" type="button" data-close aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="dlg-body">
+        <ul id="dex" class="dex"></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Deck Studio (Near-Fullscreen Overlay) -->
+  <dialog id="studioDialog" class="studio-dialog" aria-labelledby="studioTitle">
+    <div class="dlg studio-dlg">
+      <div class="dlg-head studio-head">
+        <div>
+          <h2 id="studioTitle">Deck Studio</h2>
+          <p class="muted">Select one deck for the main screen, or build a custom study deck. All completed tasks feed your 75-pt Guardian Tree.</p>
+        </div>
+        <div class="studio-head-actions">
+          <button id="restartBtn" class="ghost-inline" type="button">Reset 15-Day Cycle</button>
+          <button class="close" type="button" data-close aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="studioMobileNav" class="studio-mobile-nav" role="tablist" aria-label="Deck Studio Views">
+        <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-studio-pane="decks">Switch Deck</button>
+        <button class="seg-tab" type="button" role="tab" aria-selected="false" data-studio-pane="builder">Add &amp; Import</button>
+      </div>
+
+      <div class="studio-grid" data-active-pane="decks">
+        <section id="studioDecksPane" class="studio-pane studio-decks-pane" aria-label="Available Decks">
+          <p class="studio-label">Choose Active Deck</p>
+          <ul id="deckCards" class="deck-cards"></ul>
+
+          <details id="remainingDetails" class="remaining-details">
+            <summary>View Remaining Cards (<span id="studioRemCount">0</span>)</summary>
+            <ul id="studioRemainingList" class="remaining-list"></ul>
+          </details>
+
+          <form id="newDeckForm" class="new-deck-form">
+            <label for="newDeckName" class="studio-label">New Custom Deck</label>
+            <div class="new-deck-row">
+              <input id="newDeckName" class="field-input" type="text" maxlength="48" placeholder="e.g. Finals Revision" autocomplete="off">
+              <button class="secondary compact-btn" type="submit">Create Deck</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="studioBuilderPane" class="studio-pane studio-builder-pane" aria-label="Deck Builder & Bulk AI Importer">
+          <div class="target-bar">
+            <label for="targetDeckSelect" class="target-label">Editing deck:</label>
+            <div class="target-controls">
+              <select id="targetDeckSelect" class="field-select"></select>
+              <button id="useTargetDeckBtn" class="secondary compact-btn" type="button">Use Deck</button>
+            </div>
+          </div>
+
+          <div class="builder-tabs" role="tablist" aria-label="Deck Builder Tools">
+            <button class="b-tab active" type="button" role="tab" aria-selected="true" data-builder-tab="manual">Manual Card</button>
+            <button class="b-tab" type="button" role="tab" aria-selected="false" data-builder-tab="import">Bulk AI Import</button>
+            <button class="b-tab" type="button" role="tab" aria-selected="false" data-builder-tab="cards">Deck Cards (<span id="deckCardsCount">0</span>)</button>
+          </div>
+
+          <div class="builder-body">
+            <!-- Manual Card Creator -->
+            <form id="tabManual" class="builder-panel">
+              <div class="field-group">
+                <label for="cardSubject" class="field-label">Subject Name</label>
+                <input id="cardSubject" class="field-input" type="text" maxlength="60" list="subjectDatalist" placeholder="Choose existing or type new (e.g. Database Systems)" autocomplete="off">
+                <datalist id="subjectDatalist"></datalist>
+                <div id="subjectChips" class="subject-chips"></div>
+              </div>
+
+              <div class="field-group">
+                <label for="cardTitle" class="field-label">Task Title</label>
+                <input id="cardTitle" class="field-input" type="text" maxlength="120" placeholder="e.g. Review Lecture Slides" required autocomplete="off">
+              </div>
+
+              <div class="picker-grid">
+                <div class="field-group">
+                  <span class="field-label">Point Value</span>
+                  <div id="ptsPicker" class="seg-pick" role="group" aria-label="Point Value">
+                    <button type="button" data-val="1">1</button>
+                    <button type="button" class="active" data-val="2">2</button>
+                    <button type="button" data-val="3">3</button>
+                    <button type="button" data-val="4">4</button>
+                    <button type="button" data-val="5">5</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <span class="field-label">Copies in 15-Day Stack</span>
+                  <div id="copiesPicker" class="seg-pick" role="group" aria-label="Copies in 15-Day Stack">
+                    <button type="button" class="active" data-val="1">1</button>
+                    <button type="button" data-val="2">2</button>
+                    <button type="button" data-val="3">3</button>
+                    <button type="button" data-val="4">4</button>
+                    <button type="button" data-val="5">5</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <button class="primary" type="submit">Add Card to Deck</button>
+                <p id="manualStatus" class="status-msg" aria-live="polite"></p>
+              </div>
+            </form>
+
+            <!-- Bulk AI Document / Text Importer -->
+            <div id="tabImport" class="builder-panel" hidden>
+              <details class="ai-helper">
+                <summary>Generate Cards with AI</summary>
+                <div class="ai-helper-body">
+                  <pre id="aiPromptText" class="ai-prompt"></pre>
+                  <div class="ai-helper-actions">
+                    <button id="copyPromptBtn" class="secondary compact-btn" type="button">Copy Prompt</button>
+                    <span id="copyPromptStatus" class="muted"></span>
+                  </div>
+                </div>
+              </details>
+
+              <div class="import-actions">
+                <label class="secondary compact-btn file-btn">
+                  <input id="importFile" type="file" accept=".pdf,.txt,application/pdf,text/plain" hidden>
+                  <span>Upload .pdf or .txt</span>
+                </label>
+                <button id="loadSampleBtn" class="secondary compact-btn" type="button">Load Sample AI Text</button>
+                <span id="importFileStatus" class="muted"></span>
+              </div>
+
+              <div class="field-group">
+                <label for="importText" class="field-label">Paste AI Lines or Study Outline</label>
+                <textarea id="importText" class="field-textarea" rows="5" placeholder="Subject Name | Task Title | Points (1-5) | Copies (1-5)"></textarea>
+              </div>
+
+              <div id="importPreviewWrap" class="preview-wrap" hidden>
+                <div class="preview-head">
+                  <span id="importPreviewMeta" class="field-label">0 cards parsed</span>
+                  <button id="clearImportBtn" class="text-btn" type="button">Clear</button>
+                </div>
+                <ul id="importPreviewList" class="preview-list"></ul>
+              </div>
+
+              <div class="form-footer">
+                <button id="importCommitBtn" class="primary" type="button" disabled>Add Cards to Deck</button>
+                <p id="importStatus" class="status-msg" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <!-- Current Cards inside Selected Editable Deck -->
+            <div id="tabCards" class="builder-panel" hidden>
+              <div id="targetCardsList" class="target-cards"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Restart confirm -->
+  <dialog id="confirmDialog" class="narrow" aria-labelledby="confirmTitle">
+    <div class="dlg">
+      <div class="dlg-head">
+        <h2 id="confirmTitle">Reset 15-Day Cycle?</h2>
+      </div>
+      <div class="dlg-body">
+        <p class="muted">This will return to Day 1 (0 / 75 pts) and restock all decks. Your custom decks and dictionary entries stay saved.</p>
+        <div class="dlg-actions">
+          <button class="secondary" type="button" data-close>Cancel</button>
+          <button id="confirmRestart" class="primary" type="button">Reset to Day 1</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="engine.js"></script>
+  <script src="importer.js"></script>
+  <script src="tree-art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
